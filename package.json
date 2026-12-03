@@ -1,10 +1,15 @@
 {
-  "name": "obstruct",
-  "version": "0.1.0",
+  "name": "@guptashreshtha011/obstruct",
+  "version": "0.1.0-alpha.1",
   "description": "Policy-driven JavaScript release protection and exposure auditing toolkit.",
-  "repository": { "type": "git", "url": "https://github.com/guptashreshtha011/obstruct.git" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/guptashreshtha011/obstruct.git"
+  },
   "homepage": "https://github.com/guptashreshtha011/obstruct#readme",
-  "bugs": { "url": "https://github.com/guptashreshtha011/obstruct/issues" },
+  "bugs": {
+    "url": "https://github.com/guptashreshtha011/obstruct/issues"
+  },
   "type": "module",
   "exports": {
     ".": {
@@ -17,6 +22,8 @@
   },
   "files": [
     "dist",
+    "assets",
+    "examples",
     "README.md",
     "LICENSE",
     "THIRD_PARTY_NOTICES.md",
@@ -50,5 +57,9 @@
     "@vitest/coverage-v8": "4.1.12",
     "typescript": "5.8.3",
     "vitest": "4.1.12"
+  },
+  "publishConfig": {
+    "access": "public",
+    "tag": "next"
   }
 }

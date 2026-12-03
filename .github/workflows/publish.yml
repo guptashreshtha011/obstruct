@@ -1,0 +1,42 @@
+name: Publish experimental preview
+
+on:
+  push:
+    tags:
+      - 'v*-alpha.*'
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+      - name: Validate tag and package identity
+        shell: bash
+        run: |
+          node -e 'const p=require("./package.json"); if(process.env.GITHUB_REF_NAME!==`v${p.version}` || !/^\d+\.\d+\.\d+-alpha\.\d+$/.test(p.version)) throw Error("Tag must match an alpha package version"); if(p.name !== "@guptashreshtha011/obstruct") throw Error("Unexpected package identity"); if(p.license!=="MIT") throw Error("MIT license required");'
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm test
+      - run: npm audit --omit=dev
+      - name: Inspect packed files and license
+        shell: bash
+        run: |
+          npm pack --json > pack-metadata.json
+          node -e 'const fs=require("fs"); const p=JSON.parse(fs.readFileSync("pack-metadata.json","utf8"))[0]; const names=p.files.map(f=>f.path); for(const f of ["LICENSE","THIRD_PARTY_NOTICES.md","package.json","dist/index.js","dist/cli.js","assets/logo.svg","assets/banner.svg"]) if(!names.includes(f)) throw Error(`Missing ${f}`); if(names.some(f=>/(^|\/)(node_modules|\.env|coverage|tests|\.npm-cache)(\/|$)/.test(f)||/\.map$/.test(f))) throw Error("Unexpected package content"); const text=fs.readFileSync("LICENSE","utf8"); if(!text.includes("Copyright (c) 2026 Shreshtha Gupta") || !text.includes("Permission is hereby granted")) throw Error("MIT license is incomplete"); console.log(`Verified ${p.filename}: ${p.entryCount} files`);'
+          tar -tzf "$(node -p 'require("./pack-metadata.json")[0].filename')"
+      - name: Block pending release safety review
+        run: |
+          echo "Publication blocked: filesystem race and promotion safeguards require resolution and review."
+          exit 1
+      - name: Publish alpha with npm trusted publishing
+        run: npm publish --tag next --access public

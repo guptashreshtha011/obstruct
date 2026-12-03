@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 438" role="img" aria-labelledby="title desc">
+  <title id="title">OBSTRUCT Mark I</title>
+  <desc id="desc">Ship the product. Not the blueprint.</desc>
+  <rect width="1220" height="438" rx="28" fill="#000"/>
+  <g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+    <text x="610" y="68" fill="#a3a3a3" font-size="21" letter-spacing="3">EST. 2026</text>
+    <text x="618" y="146" fill="#fff" font-size="57" font-weight="700" letter-spacing="16">OBSTRUCT</text>
+    <text x="610" y="213" fill="#a3a3a3" font-size="28" letter-spacing="5">MARK I</text>
+    <path d="M75 254H1145" stroke="#444" stroke-width="1"/>
+    <text x="610" y="318" fill="#fff" font-size="29">Ship the product. Not the blueprint.</text>
+    <rect x="433" y="356" width="190" height="37" rx="18.5" fill="none" stroke="#777"/>
+    <text x="528" y="380" fill="#c9c9c9" font-size="17">GitHub published</text>
+    <rect x="638" y="356" width="149" height="37" rx="18.5" fill="none" stroke="#777"/>
+    <text x="712.5" y="380" fill="#c9c9c9" font-size="17">MIT License</text>
+  </g>
+</svg>

@@ -2,7 +2,7 @@
 import { writeFile, realpath } from "node:fs/promises";
 import path from "node:path";
 import { auditRelease, builtinCapabilities, loadConfig, ObstructError, protectRelease, terserAdapter, writeReport } from "./index.js";
-const version = "0.1.0";
+const version = "0.1.0-alpha.1";
 const help = `obstruct ${version}\n\nUsage: obstruct <init|audit|protect|verify|capabilities> [--config file] [--json]\n\nCommands:\n  init      write a non-overwriting obstruct.json example\n  audit     statically inspect release artifacts\n  protect   copy to a fresh output directory and minify JavaScript with Terser\n  verify    run audit and return policy exit status\n  capabilities  list built-in adapter metadata\n\nExit codes: 0 pass, 1 policy failure or incomplete, 2 invalid invocation/configuration, 3 operational failure.`;
 function option(args: string[], name: string): string | undefined { const i = args.indexOf(name); return i < 0 ? undefined : args[i + 1]; }
 function print(report: Awaited<ReturnType<typeof auditRelease>>, json: boolean): void { console.log(json ? JSON.stringify(report, null, 2) : `${report.decision}: ${report.artifacts.length} artifact(s), ${report.findings.length} finding(s), coverage ${report.coverage}.`); }

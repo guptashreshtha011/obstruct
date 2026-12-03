@@ -11,6 +11,7 @@ reports/
 .cache/
 .consumer-check/
 .consumer-smoke/
+.consumer-scoped/
 tmp/
 temp/
 *.log
