@@ -1,0 +1,14 @@
+export { loadConfig, validateConfig } from "./config.js";
+export { auditRelease, protectRelease, writeReport } from "./core.js";
+export { ObstructError } from "./errors.js";
+export { AdapterRegistry, builtinCapabilities, identifyArtifact, makeManifestEntry, compareManifests } from "./artifacts.js";
+export type { AdapterCapability, ArtifactFormat, ArtifactIdentity, ArtifactOperation, ManifestDifference, ManifestEntry } from "./artifacts.js";
+export { scoreEvaluation } from "./evaluation.js";
+export { ExecutableAdapterRegistry, terserAdapter } from "./adapter.js";
+export type { TransformInput, TransformOutput, TransformAdapter } from "./adapter.js";
+export { evaluateCoveragePolicy } from "./policy.js";
+export type { CapabilityRequirement, CoveragePolicy, CoverageEvaluation } from "./policy.js";
+export { inspectBinaryHeader } from "./binary.js";
+export type { BinaryMetadata } from "./binary.js";
+export type { EvaluationAnswer, EvaluationScore } from "./evaluation.js";
+export type { Artifact, AuditRuleConfig, Decision, Finding, ObstructConfig, Report, Severity, SourceMapPolicy, TransformRecord } from "./types.js";

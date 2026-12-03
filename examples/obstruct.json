@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "input": "./dist",
+  "output": "./dist-protected",
+  "engine": "terser",
+  "audit": { "sourceMaps": "deny", "secrets": true, "developmentArtifacts": true },
+  "failOn": "error",
+  "report": { "file": "./obstruct-report.json", "json": true }
+}

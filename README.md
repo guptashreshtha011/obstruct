@@ -1,65 +1,39 @@
-# OBSTRUCT
+# Obstruct
 
-### Ship the product. Not the blueprint.
+> Preview — policy-driven JavaScript release protection and exposure auditing.
 
-An open-source software protection and release-assurance framework.
+Obstruct statically inventories release artifacts, detects common accidental exposure signals, and can produce a fresh Terser-minified copy of JavaScript artifacts. It is not encryption, DRM, a secret-management system, or a guarantee against reverse engineering.
 
-![License](https://img.shields.io/badge/license-MIT-blue)
-![Status](https://img.shields.io/badge/status-in%20development-orange)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+## Status and support
 
----
+Version 0.1.0 is a preview. The package is ESM-only and has been tested locally on Windows with Node.js 22.15.0; other environments are not qualified. The transformer is Terser 5.51.4, with property mangling disabled by default. Source-map, credential-like, sentinel, and development-artifact checks operate on directories. Archive inspection, browser qualification, isolation, OS resource enforcement, and CommonJS package consumption are unsupported.
 
-## Why Obstruct?
+## Install
 
-Because apparently, this is software development in 2026.
+This package has not been published to npm. After owner publication: `npm install --save-dev obstruct`.
 
-> **Me:** Finally, after months of development, my application is ready.
+## Quick start
 
-> **Friend:** What if someone reverse engineers it?
+Create `obstruct.json` from [examples/obstruct.json](examples/obstruct.json), then run:
 
-> **Me:** That would take a considerable amount of time and expertise.
+```sh
+obstruct audit --config obstruct.json --json
+obstruct protect --config obstruct.json
+```
 
-> **Friend:** *uploads the application to an AI agent*
+`protect` refuses an existing output folder and keeps inputs unchanged. Policy failure returns exit code 1; invalid usage/configuration returns 2; operations errors return 3.
 
-> **Me:** ...
+```ts
+import { auditRelease, loadConfig, protectRelease } from "obstruct";
+const config = await loadConfig("obstruct.json");
+const audit = await auditRelease(config);
+if (audit.decision === "PASS") await protectRelease(config);
+```
 
-> **Friend:** Nice architecture, by the way.
+Reports have schema version 1 and include relative inventory paths, SHA-256 digests, redacted findings, policy decision, coverage, and transform measurements. Detected values are never emitted in reports.
 
-> **Me:** That wasn't supposed to be documentation.
+## Security model and limits
 
-And that's how **Obstruct** started.
+No artifact code is executed. The tool does not validate discovered credentials or contact remote services. Pattern detection is intentionally bounded and incomplete; source maps are not inherently vulnerabilities. The default source-map policy denies source-map artifacts/references. Obstruct does not sandbox Terser, enforce resource limits beyond bounded file input, inspect archives, or protect client-side secrets.
 
-Your application is meant to be distributed.
-
-Your entire development workspace isn't.
-
----
-
-## The Vision
-
-Obstruct aims to bring software protection, artifact inspection, release auditing, and integrity verification into a unified, extensible framework.
-
-One toolkit. Multiple languages. Fewer surprises.
-
-## Development Status
-
-Obstruct is currently under active development.
-
-The framework is being built and evaluated before its first public package release.
-
-No production-ready release is currently available.
-
-## Philosophy
-
-No distributed software is completely immune to reverse engineering.
-
-Obstruct aims to reduce unnecessary information exposure, improve release hygiene, and help developers understand what they are shipping.
-
-## License
-
-MIT © 2026 Shreshtha Gupta
-
----
-
-**Ship the product. Not the blueprint.**
+Obstruct is licensed under the MIT License, copyright 2026 Shreshtha Gupta. Third-party dependencies retain their own licenses; see `THIRD_PARTY_NOTICES.md`.

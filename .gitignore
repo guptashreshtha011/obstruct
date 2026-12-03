@@ -1,0 +1,42 @@
+# Dependencies and generated output
+node_modules/
+dist/
+coverage/
+reports/
+*.tgz
+*.zip
+
+# Caches, local consumers, logs and temporary files
+.npm-cache/
+.cache/
+.consumer-check/
+.consumer-smoke/
+tmp/
+temp/
+*.log
+*.tmp
+*.obstruct-tmp-*
+*.obstruct-stage-*/
+
+# Credentials and local environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+
+# Workspace research and internal handoffs
+docs/research/
+IMPLEMENTATION_TRACKER.md
+OBSTRUCT_MASTER_IMPLEMENTATION_REPORT.md
+PUBLICATION_HANDOFF.md
+RELEASE_READINESS_REPORT.md
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

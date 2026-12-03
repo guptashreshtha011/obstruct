@@ -1,0 +1,4 @@
+import { expect, it } from "vitest";
+import { inspectBinaryHeader } from "../../src/index.js";
+it("inspects bounded synthetic ELF and rejects malformed headers",()=>{const b=Buffer.alloc(20); b.set([0x7f,0x45,0x4c,0x46,2,1]); b.writeUInt16LE(62,18); expect(inspectBinaryHeader(b)).toMatchObject({format:"elf",status:"partial",fields:{bits:64,machine:62}}); expect(inspectBinaryHeader(b.subarray(0,5)).fields).toEqual({});});
+it("inspects synthetic PE fields without claiming complete inspection",()=>{const b=Buffer.alloc(128); b.write("MZ"); b.writeUInt32LE(64,60); b.writeUInt32LE(0x4550,64); b.writeUInt16LE(0x8664,68); b.writeUInt16LE(3,70); expect(inspectBinaryHeader(b)).toMatchObject({format:"pe",status:"partial",fields:{machine:0x8664,sections:3}}); expect(inspectBinaryHeader(Buffer.from("MZ")).diagnostics[0]).toContain("Truncated");});

@@ -1,0 +1,3 @@
+# Controlled exposure evaluation
+
+Use owned synthetic artifacts and fixed ground-truth question IDs. Measure exposure of map content, identifiers, paths, sentinels, inventory, output size and elapsed transformation time separately. Compare functionality only by executing owned fixtures in an authorized environment. Report exact setup, failed and unanswered questions, and limitations. Never submit proprietary artifacts to an external model. `scoreEvaluation` compares explicit text answers exactly and counts correct, incorrect, unanswered and unknown IDs; it does not judge semantic equivalence, confidence, or timing. AI-assisted evaluations are NOT RUN.

@@ -1,0 +1,10 @@
+import { mkdtemp, readFile, writeFile } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { auditRelease, protectRelease } from "../../src/index.js";
+async function fixture(files: Record<string, string>) { const root = await mkdtemp(path.join(os.tmpdir(), "obstruct-test-")); for (const [name, body] of Object.entries(files)) { const file = path.join(root, name); await (await import("node:fs/promises")).mkdir(path.dirname(file), { recursive: true }); await writeFile(file, body); } return root; }
+describe("release workflow", () => {
+  it("redacts synthetic secrets and denies embedded maps", async () => { const root = await fixture({ "bundle.js": "const api_key='SYNTHETIC_ONLY_VALUE_123456';//# sourceMappingURL=data:application/json,x", "bundle.js.map": '{"sourcesContent":["x"]}' }); const report = await auditRelease({ version: 1, input: root, audit: { sentinels: ["SYNTHETIC_ONLY_VALUE_123456"] } }); expect(report.decision).toBe("FAIL"); expect(JSON.stringify(report)).not.toContain("SYNTHETIC_ONLY_VALUE_123456"); expect(report.findings.map(x => x.ruleId)).toContain("source-map.inline"); });
+  it("stages transformed JavaScript without changing input", async () => { const root = await fixture({ "main.js": "function greet (name) { return 'hello ' + name; } console.log(greet('world'));", "asset.txt": "keep" }); const output = `${root}-output`; const before = await readFile(path.join(root, "main.js"), "utf8"); const report = await protectRelease({ version: 1, input: root, output, engine: "terser", audit: { sourceMaps: "allow", developmentArtifacts: false } }); expect(report.decision).toBe("PASS"); expect(report.transforms).toHaveLength(1); expect(await readFile(path.join(root, "main.js"), "utf8")).toBe(before); expect(await readFile(path.join(output, "asset.txt"), "utf8")).toBe("keep"); expect((await readFile(path.join(output, "main.js"), "utf8")).length).toBeLessThan(before.length); });
+});
